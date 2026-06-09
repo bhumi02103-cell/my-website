@@ -1,0 +1,180 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f6f6f6;
+    overflow-x: hidden;
+}
+
+/* SECTION */
+.journey {
+    padding: 60px 0 50px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* TITLE */
+.subtitle {
+    display: block;
+    text-align: center;
+    letter-spacing: 3px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #061858;
+    line-height: 1.1;
+    font-size: clamp(40px, 6vw, 90px);
+    margin-bottom: 60px;
+}
+
+/* CARD */
+.card-area {
+    display: flex;
+    justify-content: center;
+}
+
+.journey-card {
+    width: 450px;
+    max-width: 90%;
+    background: #0987bb;
+    color: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    min-height: 240px;
+    position: relative;
+}
+
+.journey-card h2 {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.journey-card h3 {
+    color: #9df1ff;
+    margin-bottom: 15px;
+}
+
+.journey-card p {
+    line-height: 1.7;
+}
+
+/* CONNECTOR */
+.indicator-wrapper {
+    position: relative;
+    width: 100%;
+    height: 60px;
+}
+
+.indicator-line {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 60px;
+    background: #061858;
+    transform: translateX(-50%);
+}
+
+/* .indicator-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #061858;
+    transform: translateX(-50%);
+} */
+
+/* TIMELINE */
+.timeline-wrapper {
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: relative;
+}
+
+.timeline-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.timeline {
+    position: relative;
+    display: flex;
+    gap: 60px;
+    width: max-content;
+    padding: 40px 50vw;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 8px;
+    height: 2px;
+    background: #bfc8ea;
+}
+
+.year {
+    position: relative;
+    font-size: 42px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #111;
+    flex-shrink: 0;
+}
+
+.year::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -40px;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #061858;
+}
+
+.year.active {
+    color: #061858;
+}
+
+.year.active::before {
+    width: 24px;
+    height: 24px;
+    background: #fff;
+    border: 4px solid #061858;
+}
+
+/* FIX: no layout space issue */
+.timeline-trigger {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    width: 100%;
+    pointer-events: none;
+}
+
+/* MOBILE */
+@media(max-width:768px) {
+    h1 {
+        font-size: 42px;
+    }
+
+    .journey-card h2 {
+        font-size: 42px;
+    }
+
+    .year {
+        font-size: 26px;
+    }
+
+    .timeline {
+        gap: 80px;
+    }
+}
